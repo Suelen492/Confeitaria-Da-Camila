@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Camila Souza | Confeitaria Artesanal</title>
+  <meta name="description" content="Doces finos, brigadeiros gourmet, cupcakes e tortas artesanais feitos sob encomenda. Peça pelo WhatsApp." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #FAF7F2; --surface: #FFFFFF; --surface-alt: #F3ECE2;
+      --cacau: #2B1810; --cacau-soft: #5C4338; --caramelo: #C4834E;
+      --caramelo-dark: #A66A38; --rose: #D99AA2; --border: rgba(43, 24, 16, 0.10);
+      --radius: 20px; --shadow: 0 18px 45px rgba(43, 24, 16, 0.08);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--cacau);
+      line-height: 1.6; -webkit-font-smoothing: antialiased; padding-bottom: 76px;
+    }
+    h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; font-weight: 600; letter-spacing: -0.01em; }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    .header { position: sticky; top: 0; z-index: 50; background: rgba(250, 247, 242, 0.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+    .brand { display: flex; flex-direction: column; line-height: 1; }
+    .brand-name { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; font-weight: 700; }
+    .brand-sub { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.22em; color: var(--caramelo-dark); margin-top: 2px; font-weight: 600; }
+    .nav-links { display: none; gap: 28px; font-size: 0.9rem; font-weight: 500; color: var(--cacau-soft); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 24px; border-radius: 999px; font-size: 0.92rem; font-weight: 600; border: none; }
+    .btn-primary { background: var(--cacau); color: #FFF; box-shadow: 0 10px 24px rgba(43, 24, 16, 0.18); }
+    .btn-outline { background: transparent; color: var(--cacau); border: 1px solid rgba(43, 24, 16, 0.22); }
+    .header-cta { padding: 10px 18px; font-size: 0.82rem; }
+
+    .hero { padding: 40px 0 64px; }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 36px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.18em; color: var(--caramelo-dark); background: var(--surface-alt); padding: 6px 14px; border-radius: 999px; margin-bottom: 18px; }
+    .eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--rose); }
+    .hero h1 { font-size: clamp(2.6rem, 8vw, 4.4rem); line-height: 1.02; margin-bottom: 18px; }
+    .hero h1 em { font-style: italic; color: var(--caramelo-dark); font-weight: 500; }
+    .hero p { font-size: 1rem; color: var(--cacau-soft); max-width: 480px; margin-bottom: 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .trust-row { display: flex; flex-wrap: wrap; gap: 20px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--cacau-soft); }
+    .trust-item strong { display: block; font-size: 1.1rem; color: var(--cacau); font-family: 'Cormorant Garamond', serif; }
+
+    .hero-media { position: relative; border-radius: 28px; overflow: hidden; aspect-ratio: 4 / 5; box-shadow: var(--shadow); background: var(--surface-alt); }
+    .hero-badge { position: absolute; bottom: 18px; left: 18px; right: 18px; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(8px); padding: 14px 18px; border-radius: 16px; display: flex; align-items: center; justify-content: space-between; }
+    .hero-badge strong { font-size: 0.9rem; display: block; }
+    .hero-badge span { font-size: 0.78rem; color: var(--cacau-soft); }
+    .hero-badge .tag { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--caramelo-dark); background: var(--surface-alt); padding: 5px 10px; border-radius: 999px; white-space: nowrap; }
+
+    .section { padding: 64px 0; }
+    .section-head { text-align: center; max-width: 600px; margin: 0 auto 40px; }
+    .section-head h2 { font-size: clamp(2.1rem, 5vw, 3.1rem); line-height: 1.08; margin-bottom: 10px; }
+    .section-head p { color: var(--cacau-soft); font-size: 0.95rem; }
+
+    .cards-grid { display: grid; grid-template-columns: 1fr; gap: 22px; }
+    .card { background: var(--surface); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); display: flex; flex-direction: column; }
+    .card-img { aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface-alt); }
+    .card-body { padding: 22px; display: flex; flex-direction: column; flex: 1; }
+    .card-cat { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--caramelo-dark); margin-bottom: 6px; }
+    .card h3 { font-size: 1.6rem; line-height: 1.15; margin-bottom: 8px; }
+    .card p { font-size: 0.88rem; color: var(--cacau-soft); margin-bottom: 18px; flex: 1; }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--border); }
+    .card-price { font-size: 0.85rem; font-weight: 700; }
+    .card-link { font-size: 0.82rem; font-weight: 700; color: var(--caramelo-dark); }
+
+    .steps-band { background: var(--surface-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .steps-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    .step { background: var(--surface); padding: 26px; border-radius: var(--radius); border: 1px solid var(--border); }
+    .step-num { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; color: var(--caramelo); line-height: 1; margin-bottom: 10px; }
+    .step h3 { font-size: 1.4rem; margin-bottom: 6px; }
+    .step p { font-size: 0.88rem; color: var(--cacau-soft); }
+
+    .cta-box { background: var(--cacau); color: #FFF; border-radius: 28px; padding: 44px 26px; text-align: center; }
+    .cta-box h2 { font-size: clamp(2rem, 5vw, 3rem); color: #FFF; margin-bottom: 12px; }
+    .cta-box p { color: rgba(255, 255, 255, 0.78); max-width: 480px; margin: 0 auto 26px; }
+    .btn-light { background: #FFF; color: var(--cacau); }
+    .footer { text-align: center; padding: 30px 20px; font-size: 0.82rem; color: var(--cacau-soft); }
+
+    .mobile-bar { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border-top: 1px solid var(--border); padding: 12px 16px; z-index: 60; }
+    .mobile-bar .btn { width: 100%; }
+
+    @media (min-width: 768px) {
+      body { padding-bottom: 0; }
+      .mobile-bar { display: none; }
+      .nav-links { display: flex; }
+      .hero { padding: 64px 0 84px; }
+      .hero-grid { grid-template-columns: 1.05fr 0.95fr; gap: 56px; }
+      .cards-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps-grid { grid-template-columns: repeat(3, 1fr); }
+      .cta-box { padding: 64px 48px; }
+    }
+    @media (min-width: 1024px) { .cards-grid { grid-template-columns: repeat(4, 1fr); } }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#topo" class="brand">
+        <span class="brand-name">Camila Souza</span>
+        <span class="brand-sub">Confeitaria Artesanal</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#cardapio">Cardápio</a>
+        <a href="#encomendas">Como pedir</a>
+        <a href="#contato">Encomendas</a>
+      </nav>
+      <a class="btn btn-primary header-cta" data-wa="Olá, Camila! Vim pelo site e quero fazer uma encomenda." href="#">Pedir no WhatsApp</a>
+    </div>
+  </header>
+
+  <main id="topo">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span>Produção diária &bull; Sob encomenda</div>
+          <h1>Doces artesanais feitos para <em>encantar</em> no primeiro olhar.</h1>
+          <p>Brigadeiros gourmet, cupcakes de vitrine, tortas cremosas e sobremesas preparadas com ingredientes selecionados para festas, presentes e momentos especiais.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" data-wa="Olá, Camila! Quero ver as opções disponíveis para encomenda." href="#">Fazer encomenda</a>
+            <a class="btn btn-outline" href="#cardapio">Ver vitrine</a>
+          </div>
+          <div class="trust-row">
+            <div class="trust-item"><strong>+500</strong>caixas entregues</div>
+            <div class="trust-item"><strong>100%</strong>produção artesanal</div>
+            <div class="trust-item"><strong>4.9 ★</strong>avaliação local</div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <img src="1000286800.png" alt="Brigadeiros gourmet artesanais" />
+          <div class="hero-badge">
+            <div><strong>Caixa de Brigadeiros Gourmet</strong><span>Sabores tradicionais, belga e morango</span></div>
+            <span class="tag">Mais pedido</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cardapio" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Vitrine selecionada</div>
+          <h2>Nossas criações em destaque</h2>
+          <p>Escolha seu favorito e clique em pedir para confirmar disponibilidade e prazo direto no WhatsApp.</p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="card">
+            <div class="card-img"><img src="1000286800.png" alt="Brigadeiros gourmet" /></div>
+            <div class="card-body">
+              <span class="card-cat">Clássicos</span>
+              <h3>Brigadeiros Gourmet</h3>
+              <p>Cremosos, enrolados à mão e finalizados com chocolate nobre, splits e raspas de morango.</p>
+              <div class="card-footer"><span class="card-price">Sob consulta</span><a class="card-link" data-wa="Olá, Camila! Gostaria de encomendar Brigadeiros Gourmet." href="#">Pedir &rarr;</a></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-img"><img src="1000286808.png" alt="Cupcakes artesanais" /></div>
+            <div class="card-body">
+              <span class="card-cat">Vitrine &amp; Festas</span>
+              <h3>Cupcakes Especiais</h3>
+              <p>Massa úmida de chocolate com cobertura suave e brigadeiro branco no topo. Perfeitos para presentear.</p>
+              <div class="card-footer"><span class="card-price">Sob consulta</span><a class="card-link" data-wa="Olá, Camila! Gostaria de encomendar Cupcakes Especiais." href="#">Pedir &rarr;</a></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-img"><img src="1000286798.png" alt="Sobremesa com sorvete e calda" /></div>
+            <div class="card-body">
+              <span class="card-cat">Sobremesa</span>
+              <h3>Doce Gelado com Calda</h3>
+              <p>Combinação irresistível de massa macia, sorvete cremoso e calda generosa de doce de leite.</p>
+              <div class="card-footer"><span class="card-price">Sob consulta</span><a class="card-link" data-wa="Olá, Camila! Quero saber sobre o Doce Gelado com Calda." href="#">Pedir &rarr;</a></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-img"><img src="1000286799.png" alt="Torta banoffee artesanal" /></div>
+            <div class="card-body">
+              <span class="card-cat">Tortas Inteiras</span>
+              <h3>Torta Banoffee</h3>
+              <p>Base crocante, doce de leite no ponto certo, banana fresca e cobertura leve polvilhada com canela.</p>
+              <div class="card-footer"><span class="card-price">Sob consulta</span><a class="card-link" data-wa="Olá, Camila! Gostaria de encomendar uma Torta Banoffee." href="#">Pedir &rarr;</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="encomendas" class="section steps-band">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Simples e rápido</div>
+          <h2>Como fazer sua encomenda</h2>
+        </div>
+        <div class="steps-grid">
+          <div class="step"><div class="step-num">01</div><h3>Escolha os doces</h3><p>Navegue pela vitrine acima e selecione os sabores, caixas ou tortas que combinam com o seu evento.</p></div>
+          <div class="step"><div class="step-num">02</div><h3>Chame no WhatsApp</h3><p>Envie a data desejada e a quantidade. Confirmamos os valores e a disponibilidade na hora.</p></div>
+          <div class="step"><div class="step-num">03</div><h3>Retire ou receba</h3><p>Seus doces são finalizados frescos no dia da entrega para chegar com apresentação impecável.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato" class="section">
+      <div class="container">
+        <div class="cta-box">
+          <h2>Pronto para adoçar o seu próximo evento?</h2>
+          <p>Atendimento direto pelo WhatsApp para pedidos de hoje, caixas presenteáveis e encomendas para festas.</p>
+          <a class="btn btn-light" data-wa="Olá, Camila! Vim pelo site e quero fazer um orçamento de doces." href="#">Solicitar orçamento no WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; <span id="ano"></span> Camila Souza Confeitaria &bull; Protótipo de site-vitrine</p>
+  </footer>
+
+  <div class="mobile-bar">
+    <a class="btn btn-primary" data-wa="Olá, Camila! Vim pelo site e quero fazer uma encomenda." href="#">Fazer pedido no WhatsApp</a>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "5511954640470";
+    document.getElementById("ano").textContent = new Date().getFullYear();
+    document.querySelectorAll("[data-wa]").forEach((el) => {
+      const msg = encodeURIComponent(el.getAttribute("data-wa"));
+      el.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+      el.target = "_blank";
+      el.rel = "noopener noreferrer";
+    });
+  </script>
+</body>
+</html>
